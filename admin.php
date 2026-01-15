@@ -3,7 +3,6 @@ session_start();
 
 include "koneksi.php";  
 
-//check jika belum ada user yang login arahkan ke halaman login
 if (!isset($_SESSION['username'])) { 
 	header("location:login.php"); 
 } 
@@ -25,7 +24,7 @@ if (!isset($_SESSION['username'])) {
     rel="stylesheet"
     integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN"
     crossorigin="anonymous"
-    /> 
+    />
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <style>  
         html {
@@ -33,19 +32,19 @@ if (!isset($_SESSION['username'])) {
             min-height: 100%;
         }
         body {
-            margin-bottom: 100px; /* Margin bottom by footer height */
+            margin-bottom: 100px; 
         }
         footer {
             position: absolute;
             bottom: 0;
             width: 100%;
-            height: 100px; /* Set the fixed height of the footer here */ 
+            height: 100px; 
         }
     </style>
 </head>
 <body>
     <!-- nav begin -->
-    <nav class="navbar navbar-expand-sm bg-body-tertiary sticky-top bg-danger-subtle">
+    <nav class="navbar navbar-expand-sm bg-body-tertiary sticky-top bg-success-subtle">
     <div class="container">
         <a class="navbar-brand" target="_blank" href=".">My Daily Journal</a>
         <button
@@ -67,6 +66,14 @@ if (!isset($_SESSION['username'])) {
             <li class="nav-item">
                 <a class="nav-link" href="admin.php?page=article">Article</a>
             </li> 
+            <li class="nav-item">
+                <a class="nav-link" href="admin.php?page=gallery">Gallery</a>
+            </li> 
+            <?php if ($_SESSION['username'] === 'danny'): ?>
+                <li class="nav-item">
+                    <a class="nav-link" href="admin.php?page=user">User</a>
+                </li>
+            <?php endif; ?>
             <li class="nav-item dropdown">
                 <a class="nav-link dropdown-toggle text-danger fw-bold" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                     <?= $_SESSION['username']?>
@@ -80,44 +87,39 @@ if (!isset($_SESSION['username'])) {
     </div>
     </nav>
     <!-- nav end -->
-   <!-- content begin -->
-<section id="content" class="p-5">
-    <div class="container">
-        <?php
-        if(isset($_GET['page'])){
-        ?>
-            <h4 class="lead display-6 pb-2 border-bottom border-danger-subtle"><?= ucfirst($_GET['page'])?></h4>
+    <!-- content begin -->
+    <section id="content" class="p-5">
+        <div class="container">
             <?php
-            include($_GET['page'].".php");
-        }else{
-        ?>
-            <h4 class="lead display-6 pb-2 border-bottom border-danger-subtle">Dashboard</h4>
-            <?php
-            include("dashboard.php");
-        }
-        ?>
-    </div>
-</section>
-<!-- content end -->
-        </div> 
+            $page = $_GET['page'] ?? 'dashboard';
+
+            $admin_only = ['user'];
+
+            echo '<h4 class="lead display-6 pb-2 border-bottom border-success-subtle">'
+                . ucfirst($page) .
+                '</h4>';
+
+            if (in_array($page, $admin_only) && $_SESSION['username'] !== 'danny') {
+                include('dashboard.php');
+            } else {
+                include($page . '.php');
+            }
+            ?>
+        </div>
     </section>
-    <!-- content end -->
+    <!-- content end -->     
+
     <!-- footer begin -->
-    <footer class="text-center p-5 bg-danger-subtle">
+    <footer class="text-center p-4 bg-success-subtle">
     <div>
-        <a href="https://www.instagram.com/udinusofficial"
-        ><i class="bi bi-instagram h2 p-2 text-dark"></i
-        ></a>
-        <a href="https://twitter.com/udinusofficial"
-        ><i class="bi bi-twitter h2 p-2 text-dark"></i
-        ></a>
-        <a href="https://wa.me/+62812685577"
-        ><i class="bi bi-whatsapp h2 p-2 text-dark"></i
+        <a href="https://www.instagram.com/tfk_knadi/"
+        ><i class="bi bi-instagram h2 p-1 text-dark"></i
         ></a>
     </div>
-    <div>Aprilyani Nur Safitri &copy; 2023</div>
+    <div>Muhammad Taufik Kurniadi &copy; 2025</div>
     </footer>
     <!-- footer end -->
+
     <script
     src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
     integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"

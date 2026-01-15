@@ -18,7 +18,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 	//prepared statement
   $stmt = $conn->prepare("SELECT username 
-                          FROM user 
+                          FROM admin  
                           WHERE username=? AND password=?");
 
 	//parameter binding 
@@ -66,7 +66,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
       }
       body.dark-mode {
         background-color: #121212 !important;
-        color: #f1f1f1;
+        color: #8bfcb1;
       }
       body.dark-mode .card {
         background-color: #1e1e1e;

@@ -142,7 +142,7 @@ include "koneksi.php";
               </tr>
               <tr>
                 <th>Email</th>
-                <td>: tfk.kurniadi@dsn.dinus.ac.id</td>
+                <td>: 111202415801@mhs.dinus.ac.id</td>
               </tr>
               <tr>
                 <th>Telepon</th>
@@ -173,7 +173,7 @@ include "koneksi.php";
       <div class="row g-4">
         <div class="col-sm-6 col-md-3">
           <div class="card shadow-sm">
-            <img src="galeri1.jpg" class="card-img-top" alt="Foto 1">
+            <img src="Galeri1.jpg" class="card-img-top" alt="Foto 1">
             <div class="card-body text-center">
               <p class="card-text">Gunung Prau (2025)🏔️</p>
             </div>
@@ -181,7 +181,7 @@ include "koneksi.php";
         </div>
         <div class="col-sm-6 col-md-3">
           <div class="card shadow-sm">
-            <img src="galeri2.jpg" class="card-img-top" alt="Foto 2">
+            <img src="Galeri2.jpg" class="card-img-top" alt="Foto 2">
             <div class="card-body text-center">
               <p class="card-text">Gym (2025)💪</p>
             </div>
@@ -189,7 +189,7 @@ include "koneksi.php";
         </div>
         <div class="col-sm-6 col-md-3">
           <div class="card shadow-sm">
-            <img src="galeri3.jpg" class="card-img-top" alt="Foto 3">
+            <img src="Galeri3.jpg" class="card-img-top" alt="Foto 3">
             <div class="card-body text-center">
               <p class="card-text">Pantai Mbuluk Jogja (2023)🌊☀️</p>
             </div>
@@ -197,7 +197,7 @@ include "koneksi.php";
         </div>
         <div class="col-sm-6 col-md-3">
           <div class="card shadow-sm">
-            <img src="galeri4.jpg" class="card-img-top" alt="Foto 4">
+            <img src="Galeri4.jpg" class="card-img-top" alt="Foto 4">
             <div class="card-body text-center">
               <p class="card-text">Gunung Ngelanggeran (2024)🏔️</p>
             </div>
@@ -331,6 +331,38 @@ include "koneksi.php";
   </div>
 </section>
 <!-- article end -->
+
+<!-- galeri begin -->
+ <section id="gallery" class="text-center p-5">
+  <div class="container">
+    <h1 class="fw-bold display-4 pb-3">Gallery</h1>
+    <div class="row row-cols-1 row-cols-md-3 g-4 justify-content-center">
+      <?php
+      $sql = "SELECT * FROM gallery ORDER BY tanggal DESC";
+      $hasil = $conn->query($sql); 
+
+      while($row = $hasil->fetch_assoc()){
+      ?>
+        <div class="col">
+          <div class="card h-100">
+            <img src="glr/<?= $row["Gambar"]?>" class="card-glr-top" alt="..." />
+            <div class="card-body">
+              <h5 class="card-title"><?= $row["Keterangan"]?></h5>
+
+            </div>
+            <div class="card-footer">
+              <small class="text-body-secondary">
+                <?= $row["tanggal"]?>
+              </small>
+            </div>
+          </div>
+        </div>
+        <?php
+      }
+      ?> 
+    </div>
+  </div>
+</section>
 
     <footer id="kontak" class="bg-success text-white text-center py-3 mt-5">
       <p class="mb-0">&copy; 2025 FIKZ | Belajar HTML5 & Bootstrap</p>
